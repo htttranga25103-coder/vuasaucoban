@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINI PROJECT</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header class="hdr">
+        <div class="hdr-brand">
+            <img src="hình sầu riêng.webp" alt="Hình ảnh quả sầu siêu mlem mlem" class="hdr-logo">
+        </div>
+        <h1 class="hdr-name">QUẢN LÝ VỰA SẦU RIÊNG</h1>
+        <div class="hdr-date" id="currentDate">dd/mm/yyyy</div>
+    </header>
+    <main class="scroll-area">
+        <section class="page active" id="pg-home">
+            <div class="kgrid">
+                <div class="kcard c-gold">
+                    <div class="k-lbl"><b>TỔNG DOANH THU</b></div>
+                    <div class="k-val gold" id="kpi-doanhthu">0đ</div>
+                </div>
+
+                <div class="kcard c-red">
+                    <div class="k-lbl"><b>TỔNG CHI PHÍ</b></div>
+                    <div class="k-val red" id="kpi-chiphi">0đ</div>
+                </div>
+
+                <div class="kcard c-greed">
+                    <div class="k-lbl"><b>SẢN LƯỢNG BÁN</b></div>
+                    <div class="k-val greed" id="kpi-slban">0kg</div>
+                </div>
+
+                <div class="kcard c-orange">
+                    <div class="k-lbl"><b>SẢN LƯỢNG NHẬP</b></div>
+                    <div class="k-val orange" id="kpi-slnhap">0kg</div>
+                </div>
+            </div>
+
+            <div class="sec" style="margin-bottom:15px;">
+                <h2 class="sec-ttl">Tồn kho theo loại</h2>
+                <div class="txlist" id="tonkho-list"></div>
+            </div>
+
+            <div class="sec">
+                <div class="sec-header">
+                    <h2 class="sec-ttl">Danh sách giao dịch gần nhất</h2>
+                    <button class="link-btn" onclick="moTrangTatCa()">Xem tất cả →</button>
+                </div>
+                <div class="txlist" id="recent-tx-list">
+                    <div class="empty-msg">Chưa có giao dịch nào được thực hiện.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="pg-all">
+            <div class="sec">
+                <div class="sec-header">
+                    <h2 class="sec-ttl">Tất cả giao dịch</h2>
+                    <button class="btn-back" onclick="chuyenTab(0,'pg-home')">← Quay lại</button>
+                </div>
+                <div class="txlist" id="all-tx-list">
+                    <div class="empty-msg">Chưa có giao dịch nào.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="pg-nhap">
+            <form id="form-nhap" class="sec" onsubmit="XulyNhaphang(event)">
+                <h2 class="sec-ttl mb-15" id="nhap-form-title">Nhập hàng</h2>
+                <div class="frow">
+                    <label class="flbl">Loại Sầu</label>
+                    <select class="fsel" id="nhap-loai" required>
+                        <option value="Ri 6 A">Ri 6 loại A</option>
+                        <option value="Ri 6 B">Ri 6 loại B</option>
+                        <option value="Thái A">Thái loại A</option>
+                        <option value="Thái B">Thái loại B</option>
+                        <option value="MusanKing A">Musanking loại A</option>
+                        <option value="MusanKing B">Musanking loại B</option>
+                    </select>
+                </div>
+
+                <div class="frow">
+                    <label class="flbl">Số lượng (kg)</label>
+                    <input type="number" step="any" class="finput" id="nhap-kg" min="0" placeholder="0.0" required>
+                </div>
+
+                <div class="frow">
+                    <label class="flbl">Giá nhập(đ/kg)</label>
+                    <input type="number" class="finput" id="gia-nhap" min="0" placeholder="0.0" required>
+                </div>
+
+                <button type="submit" class="btn-submit green-btn" id="nhap-submit-btn">Xác nhận nhập hàng</button>
+                <button type="button" class="btn-cancel-edit" id="nhap-cancel-btn" style="display:none" onclick="huyChinhSua('nhap')">Hủy chỉnh sửa</button>
+            </form>
+        </section>
+        <section class="page" id="pg-ban">
+            <form id="form-ban" class="sec" onsubmit="XulyBanhang(event)">
+                <h2 class="sec-ttl mb-15" id="ban-form-title">Tính tiền bán hàng</h2>
+                <div class="frow">
+                    <label class="flbl">Nhân viên bán hàng</label>
+                    <select class="fsel" id="ban-nv" required>
+                        <option value="Nguyễn Văn A">Nguyễn Văn A</option>
+                        <option value="Nguyễn Văn B">Nguyễn Văn B</option>
+                        <option value="Nguyễn Văn C">Nguyễn Văn C</option>
+                        <option value="Nguyễn Văn D">Nguyễn Văn D</option>
+                    </select>
+                </div>
+
+                <div class="frow">
+                    <label class="flbl">Loại Sầu bán (kg)</label>
+                    <select class="fsel" id="ban-loai" required>
+                        <option value="Ri 6 A">Ri 6 loại A (Giá chuẩn:80,000 đồng)</option>
+                        <option value="Ri 6 B">Ri 6 loại B(Giá chuẩn:60,000 đồng)</option>
+                        <option value="Thái A">Thái loại A(Giá chuẩn:100,000 đồng)</option>
+                        <option value="Thái B">Thái loại B(Giá chuẩn:80,000 đồng)</option>
+                        <option value="MusanKing A">Musanking loại A(Giá chuẩn:120,000 đồng)</option>
+                        <option value="MusanKing B">Musanking loại B(Giá chuẩn:100,000 đồng)</option>
+                    </select>
+                </div>
+
+                <div class="frow">
+                    <label class="flbl">Số lượng bán(kg)</label>
+                    <input type="number" step="any" class="finput" id="ban-kg" min="0" placeholder="0.0" required>
+                </div>
+
+                <div class="frow">
+                    <label class="flbl">Giá bán (đ/kg)</label>
+                    <input type="number" class="finput" id="ban-gia" min="0" placeholder="Nhập giá bán" required>
+                </div>
+
+                <button type="submit" class="btn-submit" id="ban-submit-btn">Tính tiền và Xuất kho</button>
+                <button type="button" class="btn-cancel-edit" id="ban-cancel-btn" style="display:none" onclick="huyChinhSua('ban')">Hủy chỉnh sửa</button>
+            </form>
+        </section>
+
+        <section class="page" id="pg-nv">
+            <div class="sec">
+                <h2 class="sec-ttl">Cảnh báo Nhân viên bán sai giá niêm yết</h2>
+                <strong class="warn-desc">Hệ thống tự động phát hiện nếu nhân viên tự ý giảm giá sầu thấp hơn bảng giá niêm yết</strong>
+                <div class="txlist" id="warning-list">
+                    <div class="empty-msg">Chưa ghi nhận trường hợp bán sai giá</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <nav class="bnav">
+        <button class="bni on" onclick="chuyenTab(0,'pg-home')">
+            <span class="bni-lbl">Trang chủ</span>
+        </button>
+        <button class="bni" onclick="chuyenTab(1,'pg-nhap')">
+            <span class="bni-lbl">Nhập hàng</span>
+        </button>
+        <button class="bni" onclick="chuyenTab(2,'pg-ban')">
+            <span class="bni-lbl">Tính tiền</span>
+        </button>
+        <button class="bni" onclick="chuyenTab(3,'pg-nv')">
+            <span class="bni-lbl">Nhân viên</span>
+        </button>
+    </nav>
+
+    <div class="toast" id="toast-msg">Thao tác thành công</div>
+
+    <div style="text-align: center; margin-top: 20px; padding: 10px;">
+        <button onclick="xuatDulieu()" class="btn-mini">Xuất file</button>
+        <button onclick="document.getElementById('fileInput').click()" class="btn-mini">Nhập restore</button>
+        <input type="file" id="fileInput" style="display:none" onchange="nhapDulieu(event)" accept=".json">
+    </div>
+
+    <script>
+        const Gia_chuan = {
+            "Ri 6 A": 80000,
+            "Ri 6 B": 60000,
+            "Thái A": 100000,
+            "Thái B": 80000,
+            "MusanKing A": 120000,
+            "MusanKing B": 100000,
+        };
+
+        var dataStore = JSON.parse(localStorage.getItem('vuaSauData')) || {
+            nhapHang: [],
+            banHang: []
+        };
+
+
+        var editState = null;
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+
+        function formatVND(num) {
+            return Number(num).toLocaleString('vi-VN') + 'đ';
+        }
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('vi-VN');
+
+        function chuyenTab(index, pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.bni').forEach(b => b.classList.remove('on'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.bni')[index].classList.add('on');
+        }
+
+        function moTrangTatCa() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('pg-all').classList.add('active');
+            renderAllTransactions();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+    
+        function tinhTonKho() {
+            const ton = {};
+            Object.keys(Gia_chuan).forEach(loai => ton[loai] = 0);
+            dataStore.nhapHang.forEach(item => { ton[item.loai] += item.kg; });
+            dataStore.banHang.forEach(item => { ton[item.loai] -= item.kg; });
+            return ton;
+        }
+
+        function renderTonKho() {
+            const tonKho = tinhTonKho();
+            const container = document.getElementById('tonkho-list');
+            container.innerHTML = Object.keys(Gia_chuan).map(loai => {
+                const soLuong = tonKho[loai];
+                const hetHang = soLuong <= 0;
+                return `
+                <div class="txc ${hetHang ? 'bad' : ''}">
+                    <div class="txc-body">
+                        <div class="txc-name">${loai}</div>
+                    </div>
+                    <div class="txc-right">
+                        <div class="txc-amt ${hetHang ? 'red' : ''}">${soLuong.toFixed(1)}kg</div>
+                        ${hetHang ? '<div class="txc-time">Hết hàng</div>' : ''}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function XulyNhaphang(e) {
+            e.preventDefault();
+            const loai = document.getElementById('nhap-loai').value;
+            const kg = parseFloat(document.getElementById('nhap-kg').value);
+            const gia = parseFloat(document.getElementById('gia-nhap').value);
+
+            if (!(kg > 0) || !(gia > 0)) {
+                showToast("Vui lòng nhập số lượng và giá lớn hơn 0!");
+                return;
+            }
+
+            if (editState && editState.type === 'nhap') {
+                const item = dataStore.nhapHang.find(i => i.id === editState.id);
+                if (item) {
+                    item.loai = loai;
+                    item.kg = kg;
+                    item.gia = gia;
+                }
+                showToast("Đã cập nhật phiếu nhập kho!");
+                huyChinhSua('nhap');
+            } else {
+                dataStore.nhapHang.push({
+                    id: generateId(),
+                    loai, kg, gia,
+                    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', date:'dd/mm/yyyy' })
+                });
+                showToast("Đã lưu phiếu nhập kho!");
+            }
+
+            saveAndRefresh();
+            document.getElementById('form-nhap').reset();
+            chuyenTab(0, 'pg-home');
+        }
+
+        function XulyBanhang(e) {
+            e.preventDefault();
+            const nv = document.getElementById('ban-nv').value;
+            const loai = document.getElementById('ban-loai').value;
+            const kg = parseFloat(document.getElementById('ban-kg').value);
+            const gia = parseInt(document.getElementById('ban-gia').value);
+
+            if (!(kg > 0) || !(gia > 0)) {
+                showToast("Vui lòng nhập số lượng và giá lớn hơn 0!");
+                return;
+            }
+
+          
+            const tonKho = tinhTonKho();
+            let tonKhaDung = tonKho[loai];
+            if (editState && editState.type === 'ban') {
+                const oldItem = dataStore.banHang.find(i => i.id === editState.id);
+                if (oldItem && oldItem.loai === loai) {
+                    tonKhaDung += oldItem.kg;
+                }
+            }
+            if (kg > tonKhaDung) {
+                showToast(`Không đủ tồn kho! ${loai} chỉ còn ${tonKhaDung.toFixed(1)}kg`);
+                return;
+            }
+
+            if (editState && editState.type === 'ban') {
+                const item = dataStore.banHang.find(i => i.id === editState.id);
+                if (item) {
+                    item.nv = nv;
+                    item.loai = loai;
+                    item.kg = kg;
+                    item.gia = gia;
+                }
+                showToast("Đã cập nhật giao dịch bán hàng!");
+                huyChinhSua('ban');
+            } else {
+                dataStore.banHang.push({
+                    id: generateId(),
+                    nv, loai, kg, gia,
+                    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', Date:'dd/mm/yyyy' })
+                });
+                showToast("Đã thanh toán hóa đơn bán hàng!");
+            }
+
+            saveAndRefresh();
+            document.getElementById('form-ban').reset();
+            chuyenTab(0, 'pg-home');
+        }
+
+        function suaGiaodich(type, id) {
+            if (type === 'nhap') {
+                const item = dataStore.nhapHang.find(i => i.id === id);
+                if (!item) return;
+                document.getElementById('nhap-loai').value = item.loai;
+                document.getElementById('nhap-kg').value = item.kg;
+                document.getElementById('gia-nhap').value = item.gia;
+                document.getElementById('nhap-form-title').innerText = 'Sửa phiếu nhập hàng';
+                document.getElementById('nhap-submit-btn').innerText = 'Cập nhật phiếu nhập';
+                document.getElementById('nhap-cancel-btn').style.display = 'block';
+                editState = { type: 'nhap', id };
+                chuyenTab(1, 'pg-nhap');
+            } else {
+                const item = dataStore.banHang.find(i => i.id === id);
+                if (!item) return;
+                document.getElementById('ban-nv').value = item.nv;
+                document.getElementById('ban-loai').value = item.loai;
+                document.getElementById('ban-kg').value = item.kg;
+                document.getElementById('ban-gia').value = item.gia;
+                document.getElementById('ban-form-title').innerText = 'Sửa giao dịch bán hàng';
+                document.getElementById('ban-submit-btn').innerText = 'Cập nhật giao dịch bán';
+                document.getElementById('ban-cancel-btn').style.display = 'block';
+                editState = { type: 'ban', id };
+                chuyenTab(2, 'pg-ban');
+            }
+        }
+
+        function huyChinhSua(type) {
+            editState = null;
+            if (type === 'nhap') {
+                document.getElementById('form-nhap').reset();
+                document.getElementById('nhap-form-title').innerText = 'Nhập hàng';
+                document.getElementById('nhap-submit-btn').innerText = 'Xác nhận nhập hàng';
+                document.getElementById('nhap-cancel-btn').style.display = 'none';
+            } else {
+                document.getElementById('form-ban').reset();
+                document.getElementById('ban-form-title').innerText = 'Tính tiền bán hàng';
+                document.getElementById('ban-submit-btn').innerText = 'Tính tiền và Xuất kho';
+                document.getElementById('ban-cancel-btn').style.display = 'none';
+            }
+        }
+
+        function xoaGiaodich(type, id) {
+            if (!confirm('Bạn chắc chắn muốn xóa giao dịch này?')) return;
+            if (type === 'nhap') {
+                dataStore.nhapHang = dataStore.nhapHang.filter(i => i.id !== id);
+            } else {
+                dataStore.banHang = dataStore.banHang.filter(i => i.id !== id);
+            }
+            saveAndRefresh();
+            renderAllTransactions();
+            showToast("Đã xóa giao dịch!");
+        }
+
+        function saveAndRefresh() {
+            localStorage.setItem('vuaSauData', JSON.stringify(dataStore));
+            tinhToanBaoCao();
+        }
+
+        var allTxCache = [];
+
+        function tinhToanBaoCao() {
+            var tongChiphi = 0;
+            var tongSLnhap = 0;
+            var tongDoanhthu = 0;
+            var tongSLban = 0;
+            var tatcaGiaodich = [];
+
+            dataStore.nhapHang.forEach(item => {
+                tongChiphi += (item.kg * item.gia);
+                tongSLnhap += (item.kg);
+                tatcaGiaodich.push({
+                    id: item.id,
+                    type: 'nhap',
+                    title: `Nhập kho: ${item.loai}`,
+                    sub: `${item.kg} kg x ${formatVND(item.gia)}`,
+                    amt: `-${formatVND(item.kg * item.gia)}`,
+                    time: item.time,
+                    isBad: true
+                });
+            });
+
+            var warningHTML = '';
+            dataStore.banHang.forEach(item => {
+                const thanhTien = item.kg * item.gia;
+                tongDoanhthu += thanhTien;
+                tongSLban += item.kg;
+
+                tatcaGiaodich.push({
+                    id: item.id,
+                    type: 'ban',
+                    title: `Bán hàng: ${item.loai}`,
+                    sub: `Nhân viên: ${item.nv} | ${item.kg} kg x ${formatVND(item.gia)}`,
+                    amt: `+${formatVND(thanhTien)}`,
+                    time: item.time,
+                    isBad: false
+                });
+
+                if (item.gia < Gia_chuan[item.loai]) {
+                    const chenhLech = Gia_chuan[item.loai] - item.gia;
+                    warningHTML += `
+                    <div class="txc bad">
+                        <div class="txc-body">
+                            <div class="txc-name"> ${item.nv} bán sai giá sầu ${item.loai}</div>
+                            <div class="txc-det">Bán thực tế: ${formatVND(item.gia)}/Kg (giá chuẩn: ${formatVND(Gia_chuan[item.loai])}/kg)</div>
+                        </div>
+                        <div class="txc-right">
+                            <div class="txc-amt red">Thất thoát</div>
+                            <div class="txc-time">-${formatVND(chenhLech * item.kg)}</div>
+                        </div>
+                    </div>
+                    `;
+                }
+            });
+
+            document.getElementById('kpi-doanhthu').innerText = formatVND(tongDoanhthu);
+            document.getElementById('kpi-chiphi').innerText = formatVND(tongChiphi);
+            document.getElementById('kpi-slban').innerText = tongSLban.toFixed(1) + 'kg';
+            document.getElementById('kpi-slnhap').innerText = tongSLnhap.toFixed(1) + 'kg';
+
+            const warnList = document.getElementById('warning-list');
+            warnList.innerHTML = warningHTML ? warningHTML : '<div class="empty-msg">Chưa ghi nhận trường hợp bán sai giá sầu.</div>';
+
+            renderTonKho();
+
+            tatcaGiaodich.sort((a, b) => b.time.localeCompare(a.time));
+            allTxCache = tatcaGiaodich; // lưu lại để trang "Tất cả" dùng chung
+
+            const baGiaodichgannhat = tatcaGiaodich.slice(0, 3);
+
+            const recentContainer = document.getElementById('recent-tx-list');
+            if (baGiaodichgannhat.length === 0) {
+                recentContainer.innerHTML = '<div class="empty-msg">Chưa có giao dịch.</div>';
+            } else {
+                recentContainer.innerHTML = baGiaodichgannhat.map(tx => `
+                <div class="txc ${tx.type === 'nhap' ? 'warn' : ''}">
+                    <div class="txc-body">
+                        <div class="txc-name">${tx.title}</div>
+                        <div class="txc-det">${tx.sub}</div>
+                    </div>
+                    <div class="txc-right">
+                        <div class="txc-amt ${tx.isBad ? 'red' : ''}">${tx.amt}</div>
+                        <div class="txc-det">${tx.time}</div>
+                    </div>
+                </div>
+                `).join('');
+            }
+        }
+
+        function xuatDulieu(){
+            const data=localStorage.getItem('vuaSauData');
+            if(!data){
+                showToast("không có dữ liệu để xuất!");
+                return;
+            }
+            const blob = new Blob([data],{type:'application/json'});
+            const url= URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'vuaSauData_backup'+ new Date().toLocaleDateString().replace(/\//g,'-') + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast("Đã tải file sao lưu!");
+        }
+
+        function nhapDulieu(event){
+            const file = event.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e){
+                try{
+                    const content= JSON.parse(e.target.result);
+                    if(content.nhapHang && content.banHang){
+                    localStorage.setItem('vuaSauData', JSON.stringify(content));
+                    dataStore = content;
+                    tinhToanBaoCao();
+                    renderAllTransactions();
+                    showToast("Khôi phục dữ liệu thành công!");
+            } else {
+                    throw new Error("File không đúng định dạng!");
+            }
+                 } catch (err) {
+                     showToast("Lỗi: File không hợp lệ!");
+                    console.error(err);
+            }
+            };
+            reader.readAsText(file);
+        }
+
+        function renderAllTransactions() {
+            const container = document.getElementById('all-tx-list');
+            if (allTxCache.length === 0) {
+                container.innerHTML = '<div class="empty-msg">Chưa có giao dịch nào.</div>';
+                return;
+            }
+            container.innerHTML = allTxCache.map(tx => `
+            <div class="txc ${tx.type === 'nhap' ? 'warn' : ''}" style="flex-direction:column; align-items:stretch;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="txc-body">
+                        <div class="txc-name">${tx.title}</div>
+                        <div class="txc-det">${tx.sub}</div>
+                    </div>
+                    <div class="txc-right">
+                        <div class="txc-amt ${tx.isBad ? 'red' : ''}">${tx.amt}</div>
+                        <div class="txc-det">${tx.time}</div>
+                    </div>
+                </div>
+                <div class="txc-actions">
+                    <button class="btn-mini edit" onclick="suaGiaodich('${tx.type}', '${tx.id}')">Sửa</button>
+                    <button class="btn-mini del" onclick="xoaGiaodich('${tx.type}', '${tx.id}')">Xóa</button>
+                </div>
+            </div>
+            `).join('');
+        }
+
+        tinhToanBaoCao();
+    </script>
+</body>
+</html>
